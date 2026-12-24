@@ -89,7 +89,8 @@ fi
 # Detect whether we are running from an existing Evhos-dots checkout or via curl | bash
 PROJECT_ROOT=""
 if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
-    _candidate="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+    _self="$(realpath "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
+    _candidate="$(cd -- "$(dirname -- "$_self")/.." && pwd)"
     if [[ -f "$_candidate/manifest.toml" && -d "$_candidate/shell" ]]; then
         PROJECT_ROOT="$_candidate"
     fi
