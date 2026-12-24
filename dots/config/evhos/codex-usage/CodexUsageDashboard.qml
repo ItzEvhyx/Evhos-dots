@@ -175,8 +175,22 @@ Item {
 
     function reset(w) {
         return w && w.resetsAt
-            ? Qt.formatDateTime(new Date(w.resetsAt * 1000), "ddd, d MMM · h:mm AP")
+            ? "Resets " + Qt.formatDateTime(new Date(w.resetsAt * 1000), "ddd, d MMM · h:mm AP")
             : "Reset time unavailable";
+    }
+
+    function formatError(raw) {
+        let s = String(raw || "").trim();
+        if (!s) return "";
+        if (/token_expired|401|Unauthorized/i.test(s)) {
+            return dashboard.isCodex
+                ? "Codex session expired — run 'codex login' to reconnect"
+                : "Session expired — sign in again to refresh usage";
+        }
+        let m = s.match(/"message"\s*:\s*"([^"]+)"/);
+        if (m && m[1]) s = m[1];
+        s = s.replace(/\s+/g, " ").trim();
+        return s.length > 110 ? s.slice(0, 107) + "…" : s;
     }
 
     ColumnLayout {
@@ -272,14 +286,17 @@ Item {
                 required property var modelData
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                Layout.minimumHeight: cardCol.implicitHeight + 24
+                clip: true
                 radius: 15
                 color: Qt.alpha(modelData.accent, 0.065)
                 border.width: 1
                 border.color: Qt.alpha(modelData.accent, 0.15)
                 ColumnLayout {
+                    id: cardCol
                     anchors.fill: parent
-                    anchors.margins: 14
-                    spacing: 5
+                    anchors.margins: 12
+                    spacing: 4
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
@@ -302,7 +319,7 @@ Item {
                         spacing: 7
                         Text {
                             text: dashboard.remaining(modelData.w) < 0 ? "—" : Math.round(dashboard.remaining(modelData.w)) + "%"
-                            font.pixelSize: 32
+                            font.pixelSize: 30
                             font.weight: Font.DemiBold
                             color: ThemeBackend.text
                         }
@@ -311,7 +328,7 @@ Item {
                             color: ThemeBackend.subtext0
                             font.pixelSize: 11
                             Layout.alignment: Qt.AlignBottom
-                            Layout.bottomMargin: 6
+                            Layout.bottomMargin: 5
                         }
                     }
                     Rectangle {
@@ -327,12 +344,12 @@ Item {
                         }
                     }
                     Text {
-                        text: "Resets " + dashboard.reset(modelData.w)
+                        text: dashboard.reset(modelData.w)
                         color: ThemeBackend.subtext0
                         font.pixelSize: 10
-                        wrapMode: Text.Wrap
+                        elide: Text.ElideRight
+                        maximumLineCount: 1
                         Layout.fillWidth: true
-                        Layout.minimumHeight: implicitHeight
                     }
                 }
             }
@@ -367,13 +384,15 @@ Item {
         }
 
         Text {
-            text: dashboard.currentError || (dashboard.currentUpdated
+            text: dashboard.formatError(dashboard.currentError) || (dashboard.currentUpdated
                 ? ("Updated " + dashboard.currentUpdated + " · local time")
                 : "Fetching account limits…")
             color: dashboard.currentError ? ThemeBackend.peach : ThemeBackend.subtext0
-            font.pixelSize: 9
+            font.pixelSize: 10
             Layout.fillWidth: true
-            wrapMode: Text.Wrap
+            wrapMode: Text.WordWrap
+            maximumLineCount: 2
+            elide: Text.ElideRight
         }
 
         CodexActionButton {

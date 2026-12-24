@@ -2,11 +2,25 @@
 """Read account limits through a short-lived Codex app-server session."""
 import datetime
 import json
+import re
 import selectors
 import shutil
 import subprocess
 import sys
 import time
+
+
+def clean_error(raw):
+    msg = str(raw or "").strip()
+    if re.search(r"token_expired|401|Unauthorized", msg, re.IGNORECASE):
+        return "Codex session expired — run 'codex login' to reconnect"
+    match = re.search(r'"message"\s*:\s*"([^"]+)"', msg)
+    if match:
+        msg = match.group(1)
+    msg = re.sub(r"\s+", " ", msg).strip()
+    if len(msg) > 110:
+        msg = msg[:107] + "…"
+    return msg or "Could not read Codex usage"
 
 
 def main():
@@ -44,7 +58,7 @@ def main():
                 if item.get("id") != request_id:
                     continue
                 if "error" in item:
-                    raise RuntimeError(item["error"].get("message", "Could not read usage"))
+                    raise RuntimeError(clean_error(item["error"].get("message", "Could not read usage")))
                 return item.get("result") or {}
             raise TimeoutError("Usage refresh timed out")
 
@@ -73,5 +87,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as error:
-        print(json.dumps({"error": str(error)}))
+        print(json.dumps({"error": clean_error(error)}))
         sys.exit(1)
