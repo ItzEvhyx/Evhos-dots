@@ -1,0 +1,108 @@
+Dock 1.0 dock/Dock.qml
+Dim 1.0 Dim.qml
+Main 1.0 Main.qml
+
+Bar 1.0 bar/Bar.qml
+NachtOverlay 1.0 nacht/NachtOverlay.qml
+NachtCalendarPanel 1.0 nacht/NachtCalendarPanel.qml
+GoogleCalendarRange 1.0 nacht/GoogleCalendarRange.qml
+NachtButton 1.0 nacht/NachtButton.qml
+NachtMascot 1.0 nacht/NachtMascot.qml
+singleton NachtCalendar 1.0 nacht/NachtCalendar.qml
+Floating 1.0 quickactions/Floating.qml
+FloatingEdgeTrigger 1.0 quickactions/FloatingEdgeTrigger.qml
+Clipboard 1.0 clipboard/Clipboard.qml
+Launcher 1.0 launcher/Launcher.qml
+ScreenshotOverlay 1.0 screenshot/ScreenshotOverlay.qml
+WallpaperEngine 1.0 wallpaper/WallpaperEngine.qml
+Idle 1.0 idle/Idle.qml
+Lock 1.0 lock/Lock.qml
+LockRedactor 1.0 lock/redactor/LockRedactor.qml
+
+Start 1.0 evhos/Start.qml
+EvhOS 1.0 evhos/EvhOS.qml
+
+Osd 1.0 popouts/Osd.qml
+PopoutManager 1.0 popouts/PopoutManager.qml
+SideMusicPopout 1.0 popouts/SideMusicPopout.qml
+TrayBase 1.0 popouts/TrayBase.qml
+DesktopMenu 1.0 popouts/DesktopMenu.qml
+DockAppMenu 1.0 popouts/DockAppMenu.qml
+
+WidgetLoader 1.0 widgets/WidgetLoader.qml
+WidgetRedactor 1.0 widgets/WidgetRedactor.qml
+
+Polkit 1.0 polkit/Polkit.qml
+WellbeingLimitOverlay 1.0 guide/wellbeing/WellbeingLimitOverlay.qml
+singleton PolkitService 1.0 polkit/PolkitService.qml
+singleton NotificationManager 1.0 notifications/NotificationManager.qml
+
+singleton Audio 1.0 singletons/audio/Audio.qml
+singleton Cava 1.0 singletons/audio/Cava.qml
+singleton MprisController 1.0 singletons/audio/MprisController.qml
+singleton Sounds 1.0 singletons/audio/Sounds.qml
+singleton Lyrics 1.0 singletons/audio/Lyrics.qml
+
+singleton Matugen 1.0 singletons/theme/Matugen.qml
+singleton Scaler 1.0 singletons/theme/Scaler.qml
+singleton ThemeBackend 1.0 singletons/theme/ThemeBackend.qml
+singleton IconPacks 1.0 singletons/system/IconPacks.qml
+singleton Wallpaper 1.0 singletons/theme/Wallpaper.qml
+
+singleton BlueLight 1.0 singletons/environment/BlueLight.qml
+singleton Location 1.0 singletons/environment/Location.qml
+singleton Weather 1.0 singletons/environment/Weather.qml
+
+singleton AppMatcher 1.0 singletons/system/AppMatcher.qml
+singleton Caching 1.0 singletons/system/Caching.qml
+singleton Config 1.0 singletons/system/Config.qml
+singleton CurrentFocus 1.0 singletons/system/CurrentFocus.qml
+singleton DateTime 1.0 singletons/system/DateTime.qml
+singleton FirstLaunch 1.0 singletons/system/FirstLaunch.qml
+singleton I18n 1.0 singletons/system/I18n.qml
+singleton KeyboardLayout 1.0 singletons/system/KeyboardLayout.qml
+singleton MangoState 1.0 singletons/system/MangoState.qml
+singleton NiriState 1.0 singletons/system/NiriState.qml
+singleton RecordingState 1.0 singletons/system/RecordingState.qml
+singleton SysNotif 1.0 singletons/system/SysNotif.qml
+singleton TimerState 1.0 singletons/system/TimerState.qml
+singleton Updater 1.0 singletons/system/Updater.qml
+singleton WindowTracker 1.0 singletons/system/WindowTracker.qml
+
+singleton SysData 1.0 singletons/info/SysData.qml
+singleton SystemInfo 1.0 singletons/info/SystemInfo.qml
+
+singleton ClipboardController 1.0 singletons/widgetcontrols/ClipboardController.qml
+singleton FloatingController 1.0 singletons/widgetcontrols/FloatingController.qml
+singleton LauncherController 1.0 singletons/widgetcontrols/LauncherController.qml
+singleton OsdController 1.0 singletons/widgetcontrols/OsdController.qml
+singleton SideMusicController 1.0 singletons/widgetcontrols/SideMusicController.qml
+singleton TrayMenuController 1.0 singletons/widgetcontrols/TrayMenuController.qml
+singleton WidgetSync 1.0 singletons/widgetcontrols/WidgetSync.qml
+singleton DesktopMenuController singletons/widgetcontrols/DesktopMenuController.qml
+singleton DockAppMenuController 1.0 singletons/widgetcontrols/DockAppMenuController.qml
+
+
+CodexUsageDashboard 1.0 CodexUsageDashboard.qml
+
+CodexActionButton 1.0 CodexActionButton.qml
+
+singleton PanelActions 1.0 singletons/widgetcontrols/PanelActions.qml
+
+singleton DesktopPresets 1.0 singletons/system/DesktopPresets.qml
+singleton PrivacyMode 1.0 singletons/system/PrivacyMode.qml
+singleton GameMode 1.0 singletons/system/GameMode.qml
+PrivacyOverlay 1.0 privacy/PrivacyOverlay.qml
+singleton BarGeometry 1.0 singletons/widgetcontrols/BarGeometry.qml
+ProjectEditorPicker 1.0 launcher/ProjectEditorPicker.qml
+singleton WorkspaceOverview 1.0 singletons/system/WorkspaceOverview.qml
+WorkspaceOverviewWindow 1.0 overview/WorkspaceOverviewWindow.qml
+WorkspaceGrid 1.0 overview/WorkspaceGrid.qml
+WorkspaceCard 1.0 overview/WorkspaceCard.qml
+
+AsciiWeatherCard 1.0 calendar/AsciiWeatherCard.qml
+
+AsciiWeatherArt 1.0 calendar/AsciiWeatherArt.qml
+
+WeatherMatrixText 1.0 calendar/WeatherMatrixText.qml
+WorkspaceWallpaperSource 1.0 overview/WorkspaceWallpaperSource.qml

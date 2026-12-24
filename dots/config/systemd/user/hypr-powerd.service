@@ -1,0 +1,13 @@
+[Unit]
+Description=Unified power, charger, and battery alarm daemon (Rust)
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/hypr-powerd daemon
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

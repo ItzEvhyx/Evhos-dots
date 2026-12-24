@@ -1,0 +1,264 @@
+{
+  "general": {
+    "location": {
+      "source": "auto"
+    },
+    "language": "en",
+    "avatarPath": "__HOME__/.local/share/evhos/src/assets/branding/default_avatar.png",
+    "muteSfx": true,
+    "sfxVolume": 100,
+    "screenshotCaptureOnRelease": false,
+    "quickactions": true,
+    "weatherInterval": 15,
+    "weatherUnit": "metric"
+  },
+  "theme": {
+    "fontFamily": "mtx",
+    "borderRadius": 10,
+    "activePreset": "Obsidian",
+    "matugen": false,
+    "colors": {
+      "base": "#000000",
+      "blue": "#ffffff",
+      "crust": "#000000",
+      "green": "#ffffff",
+      "mantle": "#050505",
+      "maroon": "#808080",
+      "mauve": "#d0d0d0",
+      "overlay0": "#5a5a5a",
+      "overlay1": "#7a7a7a",
+      "overlay2": "#9a9a9a",
+      "peach": "#cccccc",
+      "pink": "#e0e0e0",
+      "red": "#a0a0a0",
+      "sapphire": "#e0e0e0",
+      "subtext0": "#a0a0a0",
+      "subtext1": "#c0c0c0",
+      "surface0": "#1a1a1a",
+      "surface1": "#2a2a2a",
+      "surface2": "#3a3a3a",
+      "teal": "#c0c0c0",
+      "text": "#ffffff",
+      "yellow": "#ffffff"
+    },
+    "blurBackground": false,
+    "blurStyle": "blur",
+    "iconPack": "EvhOs-Mono-Soft"
+  },
+  "bar": {
+    "workspacesStyle": "numbers",
+    "wifiStyle": "text",
+    "position": "top",
+    "width": 52,
+    "opacity": 70,
+    "style": "solid",
+    "distinctPills": false,
+    "autohide": true,
+    "autohideTimeout": 1000,
+    "modules": {
+      "left": [
+        "left",
+        "media",
+        "tray"
+      ],
+      "center": [
+        "info",
+        "timedate"
+      ],
+      "right": [
+        [
+          "wifi",
+          "bt",
+          "vol",
+          "bat"
+        ]
+      ]
+    },
+    "groupColors": {
+      "g_kb": "#d0d0d0",
+      "g_wifi": "#e0e0e0",
+      "g_bt": "#ffffff"
+    },
+    "hideEmptyWorkspaces": false,
+    "timeStyle": "badge",
+    "sysmonStyle": "wave",
+    "batShowPercent": true,
+    "batShowIcon": true,
+    "batStyle": "text",
+    "btStyle": "text",
+    "volStyle": "text",
+    "kbStyle": "button",
+    "timeShowDate": false,
+    "time": {
+      "format": "hh:mm AP"
+    },
+    "menuStyle": "icon",
+    "menuShowSettings": true,
+    "menuShowLauncher": false,
+    "mediaWidth": 220,
+    "height": 40,
+    "centerByEdges": true
+  },
+  "launcher": {
+    "position": "center",
+    "width": 800,
+    "itemCount": 7,
+    "terminalCommand": "foot -e",
+    "smartRanking": true
+  },
+  "dock": {
+    "enabled": true,
+    "position": "bottom",
+    "onTop": true,
+    "elementSize": 50,
+    "floating": true,
+    "opacity": 95,
+    "exclusive": false,
+    "autohide": false,
+    "smartAutohide": true,
+    "autohideTimeout": 1000,
+    "editing": false,
+    "apps": [
+      {
+        "name": "Files",
+        "comment": "Ski file manager",
+        "desktop_id": "ski",
+        "icon": "__HOME__/.local/share/icons/EvhOs-Mono-Soft/256x256/apps/ski.png"
+      },
+      {
+        "name": "Nimble",
+        "comment": "Lightweight standalone desktop browser",
+        "desktop_id": "nimble",
+        "icon": "__HOME__/.local/share/icons/EvhOs-Mono-Soft/256x256/apps/nimble.png"
+      },
+      {
+        "name": "Foot",
+        "comment": "Fast Wayland terminal",
+        "desktop_id": "foot",
+        "icon": "foot"
+      },
+      {
+        "name": "Celluloid",
+        "comment": "Media player",
+        "desktop_id": "io.github.celluloid_player.Celluloid",
+        "icon": "__HOME__/.local/share/icons/EvhOs-Mono-Soft/256x256/apps/celluloid.png"
+      },
+      {
+        "name": "Image Viewer",
+        "comment": "View images",
+        "desktop_id": "org.gnome.Loupe",
+        "icon": "__HOME__/.local/share/icons/EvhOs-Mono-Soft/256x256/apps/loupe.png"
+      },
+      {
+        "name": "HyprMod",
+        "comment": "Hyprland settings",
+        "desktop_id": "io.github.bluemancz.hyprmod",
+        "icon": "__HOME__/.local/share/icons/EvhOs-Mono-Soft/256x256/apps/hyprmod.png"
+      },
+      {
+        "name": "EvhOS Settings",
+        "comment": "Configure the EvhOS desktop shell",
+        "desktop_id": "evhos-settings",
+        "icon": "__HOME__/.local/share/icons/EvhOs-Mono-Soft/256x256/apps/settings.png"
+      }
+    ],
+    "overrideBoundsCorrection": false,
+    "enableScrolling": false,
+    "visibleElements": 7,
+    "hoverScale": 130,
+    "cascadeScale": false,
+    "focusRunning": true,
+    "showRunningIndicators": true,
+    "showRunningApps": true,
+    "runningScope": "auto"
+  },
+  "osd": {
+    "horizontalPosition": 50,
+    "verticalPosition": 90,
+    "orientation": "horizontal",
+    "showCapsLock": true,
+    "showNumLock": true,
+    "showAirplane": true,
+    "attachToBar": false
+  },
+  "idle": {
+    "enabled": true,
+    "manualInhibit": true,
+    "actions": {
+      "dim": {
+        "id": "dim",
+        "name": "Dim Screen",
+        "timeout": 120,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "warningTimeout": 0,
+        "warningCommand": "",
+        "beforeCommand": "",
+        "resumeCommand": "",
+        "isCustom": false
+      },
+      "lock": {
+        "id": "lock",
+        "name": "Lock Session",
+        "timeout": 300,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "warningTimeout": 10,
+        "warningCommand": "",
+        "beforeCommand": "",
+        "resumeCommand": "",
+        "isCustom": false
+      },
+      "dpms": {
+        "id": "dpms",
+        "name": "Display Off (DPMS)",
+        "timeout": 360,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "warningTimeout": 0,
+        "warningCommand": "",
+        "beforeCommand": "",
+        "resumeCommand": "",
+        "isCustom": false
+      },
+      "suspend": {
+        "id": "suspend",
+        "name": "System Suspend",
+        "timeout": 600,
+        "enabled": true,
+        "respectInhibitors": true,
+        "mprisInhibit": true,
+        "warningTimeout": 30,
+        "warningCommand": "",
+        "beforeCommand": "",
+        "resumeCommand": "",
+        "isCustom": false
+      }
+    },
+    "customActions": []
+  },
+  "notifications": {
+    "dnd": false,
+    "position": "top right",
+    "horizontalPosition": 88,
+    "verticalPosition": 15,
+    "sound": true,
+    "soundFile": "__HOME__/.local/share/evhos/src/assets/sounds/notifications/Progress.wav",
+    "showEmptyGraphic": true
+  },
+  "lockscreen": {
+    "fingerprintEnabled": true,
+    "attemptLimitEnabled": false,
+    "passwordMaxAttempts": 5,
+    "fingerprintMaxAttempts": 5,
+    "backgroundMode": "follow",
+    "customBackground": ""
+  },
+  "wallpaperPickerStyle": "card",
+  "nacht": {
+    "calendarEnabled": true
+  }
+}

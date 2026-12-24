@@ -1,0 +1,165 @@
+# EvhOS-dots component manifest (Caelestia-style declarative layout)
+# Managed entries are symlinked so `evhos-dots update` stays conflict-free.
+# User-owned templates are copied once and never overwritten on update.
+
+name = "EvhOS-dots"
+repo = "ItzEvhyx/Evhos-dots"
+distro = "arch"
+assets_release_tag = "assets-v1"
+assets_archive = "evhos-assets.tar.zst"
+
+[paths]
+repo_home = "$XDG_DATA_HOME/evhos-dots"
+shell_home = "$XDG_DATA_HOME/evhos"
+backup_root = "$XDG_STATE_HOME/evhos-dots/backups"
+
+# --- Managed symlinked components ---
+
+[[symlinks]]
+src = "shell"
+dest = "$XDG_DATA_HOME/evhos"
+
+[[symlinks]]
+src = "shell/bin/evhos"
+dest = "$HOME/.local/bin/evhos"
+
+[[symlinks]]
+src = "shell/bin/evhosd"
+dest = "$HOME/.local/bin/evhosd"
+
+# Hyprland managed Lua modules (user overrides stay in ~/.config/evhos/ and hyprland-gui.lua)
+[[symlinks]]
+src = "dots/config/hypr/hyprland.lua"
+dest = "$XDG_CONFIG_HOME/hypr/hyprland.lua"
+
+[[symlinks]]
+src = "dots/config/hypr/variables.lua"
+dest = "$XDG_CONFIG_HOME/hypr/variables.lua"
+
+[[symlinks]]
+src = "dots/config/hypr/hyprland"
+dest = "$XDG_CONFIG_HOME/hypr/hyprland"
+
+[[symlinks]]
+src = "dots/config/hypr/scheme"
+dest = "$XDG_CONFIG_HOME/hypr/scheme"
+
+[[symlinks]]
+src = "dots/config/hypr/scripts"
+dest = "$XDG_CONFIG_HOME/hypr/scripts"
+
+[[symlinks]]
+src = "dots/config/hypr/utils"
+dest = "$XDG_CONFIG_HOME/hypr/utils"
+
+# EvhOS managed config assets & AI usage provider
+[[symlinks]]
+src = "dots/config/evhos/assets"
+dest = "$XDG_CONFIG_HOME/evhos/assets"
+
+[[symlinks]]
+src = "dots/config/evhos/codex-usage"
+dest = "$XDG_CONFIG_HOME/evhos/codex-usage"
+
+# Core app & desktop styling configs
+[[symlinks]]
+src = "dots/config/hyprmod-theme"
+dest = "$XDG_CONFIG_HOME/hyprmod-theme"
+
+[[symlinks]]
+src = "dots/config/foot"
+dest = "$XDG_CONFIG_HOME/foot"
+
+[[symlinks]]
+src = "dots/config/fish"
+dest = "$XDG_CONFIG_HOME/fish"
+
+[[symlinks]]
+src = "dots/config/cava"
+dest = "$XDG_CONFIG_HOME/cava"
+
+[[symlinks]]
+src = "dots/config/btop"
+dest = "$XDG_CONFIG_HOME/btop"
+
+[[symlinks]]
+src = "dots/config/celluloid"
+dest = "$XDG_CONFIG_HOME/celluloid"
+
+[[symlinks]]
+src = "dots/config/gtk-3.0"
+dest = "$XDG_CONFIG_HOME/gtk-3.0"
+
+[[symlinks]]
+src = "dots/config/gtk-4.0"
+dest = "$XDG_CONFIG_HOME/gtk-4.0"
+
+[[symlinks]]
+src = "dots/config/qt5ct"
+dest = "$XDG_CONFIG_HOME/qt5ct"
+
+[[symlinks]]
+src = "dots/config/qt6ct"
+dest = "$XDG_CONFIG_HOME/qt6ct"
+
+[[symlinks]]
+src = "dots/config/qtengine"
+dest = "$XDG_CONFIG_HOME/qtengine"
+
+[[symlinks]]
+src = "dots/config/xdg-desktop-portal/portals.conf"
+dest = "$XDG_CONFIG_HOME/xdg-desktop-portal/portals.conf"
+
+[[symlinks]]
+src = "dots/config/uwsm"
+dest = "$XDG_CONFIG_HOME/uwsm"
+
+[[symlinks]]
+src = "dots/config/xsettingsd"
+dest = "$XDG_CONFIG_HOME/xsettingsd"
+
+[[symlinks]]
+src = "dots/config/starship.toml"
+dest = "$XDG_CONFIG_HOME/starship.toml"
+
+[[symlinks]]
+src = "dots/config/fastfetch/config.jsonc"
+dest = "$XDG_CONFIG_HOME/fastfetch/config.jsonc"
+
+[[symlinks]]
+src = "dots/config/fastfetch/gen-greeting.py"
+dest = "$XDG_CONFIG_HOME/fastfetch/gen-greeting.py"
+
+[[symlinks]]
+src = "dots/local/share/evhos-calendar"
+dest = "$XDG_DATA_HOME/evhos-calendar"
+
+# --- User-owned seed templates (copied once, never clobbered on update) ---
+
+[[user_templates]]
+src = "dots/config/evhos/settings.json.tmpl"
+dest = "$XDG_CONFIG_HOME/evhos/settings.json"
+
+[[user_templates]]
+src = "dots/config/evhos/hypr-vars.lua.tmpl"
+dest = "$XDG_CONFIG_HOME/evhos/hypr-vars.lua"
+
+[[user_templates]]
+src = "dots/config/evhos/hypr-user.lua.tmpl"
+dest = "$XDG_CONFIG_HOME/evhos/hypr-user.lua"
+
+[[user_templates]]
+src = "dots/config/hypr/hyprland-gui.lua.tmpl"
+dest = "$XDG_CONFIG_HOME/hypr/hyprland-gui.lua"
+
+[[user_templates]]
+src = "dots/config/ski/settings.json"
+dest = "$XDG_CONFIG_HOME/ski/settings.json"
+
+[[user_templates]]
+src = "dots/config/mimeapps.list"
+dest = "$XDG_CONFIG_HOME/mimeapps.list"
+
+[[user_templates]]
+src = "dots/config/fastfetch/greeting.jsonc.tmpl"
+dest = "$XDG_CONFIG_HOME/fastfetch/greeting.jsonc"

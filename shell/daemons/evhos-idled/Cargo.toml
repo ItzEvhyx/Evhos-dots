@@ -1,0 +1,8 @@
+[package]
+name = "evhos-idled"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dbus = "0.9"
+libc = "0.2"

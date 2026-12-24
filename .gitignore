@@ -1,0 +1,28 @@
+# Build outputs & compiled native artifacts (built locally by install.sh)
+**/target/
+**/build/
+*.so
+*.o
+*.a
+shell/src/quickshell/network/evhos-bluetooth
+shell/src/quickshell/quickactions/actions/RichNotes/libevhnotesplugin.so
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime / editor / OS junk
+.DS_Store
+*.orig
+*.bak
+*.swp
+*.tmp
+
+# Secrets & personal state (never commit)
+**/google-client.json
+**/calendar-events.json
+**/notes.json
+**/note-images/
+.env
+.env.*

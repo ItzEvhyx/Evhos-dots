@@ -1,0 +1,8 @@
+# Standard Nerd Fonts & icon/emoji fonts (installed via pacman instead of bloating git)
+ttf-jetbrains-mono-nerd
+ttf-cascadia-code-nerd
+ttf-iosevka-nerd
+ttf-material-symbols-variable
+noto-fonts
+noto-fonts-emoji
+adwaita-fonts

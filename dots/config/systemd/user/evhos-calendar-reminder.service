@@ -1,0 +1,6 @@
+[Unit]
+Description=Show today's EvhOS calendar reminder
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/evhos-calendar/remind.py

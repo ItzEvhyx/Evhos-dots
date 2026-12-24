@@ -1,0 +1,11 @@
+[Unit]
+Description=Check EvhOS calendar reminders
+
+[Timer]
+OnStartupSec=30s
+OnCalendar=*-*-* 00:00:15
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

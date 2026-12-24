@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Launch the EvhOS desktop shell daemon.
+mkdir -p "$HOME/.local/state"
+printf '%s\n' evhos > "$HOME/.local/state/active-shell"
+export EVHOS_LOGIN_ENTRANCE=1
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+export MALLOC_TRIM_THRESHOLD_="${MALLOC_TRIM_THRESHOLD_:-131072}"
+
+# On hybrid NVIDIA + iGPU laptops, keep Quickshell on Mesa iGPU so EGL/Vulkan
+# probing does not wake the discrete GPU or introduce frame hitches.
+if [ -d /proc/driver/nvidia ] && [ -f /usr/share/glvnd/egl_vendor.d/50_mesa.json ]; then
+    for _card in /sys/class/drm/card[0-9]; do
+        [ -r "$_card/device/vendor" ] || continue
+        _vendor=$(cat "$_card/device/vendor" 2>/dev/null || true)
+        if [ "$_vendor" != "0x10de" ]; then
+            export __EGL_VENDOR_LIBRARY_FILENAMES="${__EGL_VENDOR_LIBRARY_FILENAMES:-/usr/share/glvnd/egl_vendor.d/50_mesa.json}"
+            break
+        fi
+    done
+    unset _card _vendor
+fi
+
+exec setsid -f "$HOME/.local/bin/evhosd" start >/dev/null 2>&1

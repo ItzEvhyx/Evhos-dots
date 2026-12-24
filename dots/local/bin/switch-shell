@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Compatibility entry point for Hyprland bindings.
+# Only EvhOS may be launched.
+case "${1:-evhos}" in
+  evhos)
+    mkdir -p "$HOME/.local/state"
+    printf '%s\n' evhos > "$HOME/.local/state/active-shell"
+    if ! evhosd status 2>/dev/null | grep -q 'is running'; then
+      MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}" \
+      MALLOC_TRIM_THRESHOLD_="${MALLOC_TRIM_THRESHOLD_:-131072}" \
+      setsid evhosd start >/dev/null 2>&1 &
+    fi
+    ;;
+  *)
+    echo "only the EvhOS shell is configured" >&2
+    exit 64
+    ;;
+esac

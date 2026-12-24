@@ -1,0 +1,28 @@
+# ######## Toolkit backends ########
+export GDK_BACKEND='wayland,x11'
+export QT_QPA_PLATFORM='wayland;xcb'
+export SDL_VIDEODRIVER='wayland,x11,windows'
+export CLUTTER_BACKEND='wayland'
+export ELECTRON_OZONE_PLATFORM_HINT='auto'
+
+# ####### XDG specifications #######
+export XDG_CURRENT_DESKTOP=Hyprland
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=Hyprland
+
+# ############# Others #############
+export _JAVA_AWT_WM_NONREPARENTING=1
+
+# On hybrid NVIDIA + iGPU laptops, prefer the integrated GPU for the compositor
+# so the discrete GPU can stay suspended during desktop use.
+if [ -d /proc/driver/nvidia ] && [ -z "${AQ_DRM_DEVICES:-}" ]; then
+    for _card in /sys/class/drm/card[0-9]; do
+        [ -r "$_card/device/vendor" ] || continue
+        _vendor=$(cat "$_card/device/vendor" 2>/dev/null || true)
+        if [ "$_vendor" != "0x10de" ] && [ -e "/dev/dri/$(basename "$_card")" ]; then
+            export AQ_DRM_DEVICES="/dev/dri/$(basename "$_card")"
+            break
+        fi
+    done
+    unset _card _vendor
+fi

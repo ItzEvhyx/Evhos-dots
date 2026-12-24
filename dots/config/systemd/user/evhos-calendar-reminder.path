@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch EvhOS calendar events for today's reminder
+
+[Path]
+PathModified=%h/.config/evhos/calendar-events.json
+Unit=evhos-calendar-reminder.service
+
+[Install]
+WantedBy=default.target

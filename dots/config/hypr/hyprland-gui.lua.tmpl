@@ -1,0 +1,53 @@
+-- Managed by HyprMod (user-owned; never overwritten on EvhOS updates)
+
+-- Settings
+hl.config({
+    animations = {
+        enabled = true,
+    },
+    decoration = {
+        active_opacity = 1.0,
+        blur = {
+            enabled = true,
+            passes = 1,
+            xray = false,
+        },
+        dim_special = 0.2,
+        fullscreen_opacity = 1.0,
+        inactive_opacity = 1.0,
+        rounding = 5,
+        rounding_power = 2.5,
+        shadow = {
+            enabled = false,
+        },
+    },
+    dwindle = {
+        smart_split = false,
+    },
+    general = {
+        border_size = 1,
+        gaps_in = 0,
+        gaps_out = 0,
+        layout = "dwindle",
+        resize_on_border = false,
+    },
+    gestures = {
+        workspace_swipe_forever = true,
+    },
+    input = {
+        accel_profile = "adaptive",
+        natural_scroll = true,
+        sensitivity = 0.05,
+    },
+})
+
+-- Bezier curves
+hl.curve("standard", { type = "bezier", points = { {0.2, 0.0}, {0.0, 1.0} } })
+
+-- Animations
+hl.animation({
+    leaf = "border",
+    enabled = true,
+    speed = 6.0,
+    bezier = "standard",
+})

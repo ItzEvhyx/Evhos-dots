@@ -1,0 +1,7 @@
+# AUR packages required by EvhOS shell, HyprMod, Qt6 Material 3 shapes, and blue light filter
+hyprmod
+qt6-m3shapes-git
+qtengine
+darkly-bin
+papirus-folders
+wl-gammarelay-rs
