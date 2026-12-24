@@ -15,7 +15,7 @@ if [[ -f "$DAEMONS_DIR/Cargo.toml" ]]; then
     if is_dry_run; then
         log_info "[plan] cargo build --release in $DAEMONS_DIR -> $LOCAL_BIN/{evhos-focusd,evhos-idled,evhos-kblocks,hypr-powerd}"
     else
-        command -v cargo >/dev/null 2>&1 || die "cargo not found; install rust or omit --no-packages."
+        ensure_cargo_toolchain
         log_info "Compiling EvhOS Rust daemons..."
         (cd "$DAEMONS_DIR" && cargo build --release --locked)
         mkdir -p "$LOCAL_BIN"

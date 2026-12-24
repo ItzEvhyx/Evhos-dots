@@ -48,5 +48,4 @@ xsettingsd
 adw-gtk-theme
 adwaita-icon-theme
 papirus-icon-theme
-bibata-cursor-theme
 frameworkintegration

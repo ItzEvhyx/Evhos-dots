@@ -29,6 +29,19 @@ die() {
     exit 1
 }
 
+ensure_cargo_toolchain() {
+    export PATH="$HOME/.cargo/bin:$PATH"
+    command -v cargo >/dev/null 2>&1 || die "cargo not found; install rust or omit --no-packages."
+    if ! cargo --version >/dev/null 2>&1; then
+        if command -v rustup >/dev/null 2>&1; then
+            log_info "Configuring default Rust stable toolchain via rustup..."
+            rustup default stable
+        else
+            die "cargo is present but failed to run; ensure a Rust toolchain is installed."
+        fi
+    fi
+}
+
 is_dry_run() {
     [[ "${DRY_RUN:-0}" == "1" ]]
 }

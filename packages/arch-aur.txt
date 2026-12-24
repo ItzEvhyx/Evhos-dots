@@ -4,4 +4,5 @@ qt6-m3shapes-git
 qtengine
 darkly-bin
 papirus-folders
+bibata-cursor-theme
 wl-gammarelay-rs

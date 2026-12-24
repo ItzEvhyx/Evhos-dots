@@ -18,7 +18,7 @@ if [[ "${SKIP_SKI:-0}" == "0" ]]; then
     elif is_dry_run; then
         log_info "[plan] Clone https://github.com/ilyamiro/Ski.git, apply $SKI_PATCH, cargo build --release -> $LOCAL_BIN/ski"
     else
-        command -v cargo >/dev/null 2>&1 || die "cargo not found; cannot build Ski."
+        ensure_cargo_toolchain
         _ski_tmp="$(mktemp -d)"
         log_info "Cloning upstream Ski and applying EvhOS patch..."
         git clone --depth 1 https://github.com/ilyamiro/Ski.git "$_ski_tmp/ski"
