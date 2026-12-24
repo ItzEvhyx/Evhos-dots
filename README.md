@@ -71,7 +71,7 @@ EvhOS ships the complete desktop shell experience out of the box—no hunting fo
   - `libevhnotesplugin.so` (native Qt6 C++ plugin for RichNotes in Quick Actions)
 - **Smart Auto-Hide Bar & Floating Dock** — Top bar stays visible on empty workspaces and smoothly reveals on hover when windows are open (`evhos-bar-auto`), paired with a smart-hiding floating dock and 8 custom `EvhOs-*` icon packs fetched on install.
 - **Full Boot-to-Desktop Aesthetic** — Includes custom **GRUB** (`evhos-obsidian`), **Plymouth** (`evhos`), and **SDDM** (`evhos-obsidian-frame`) themes so every stage from bootloader to desktop matches.
-- **Conflict-Free Updates (Caelestia-Style Isolation)** — Managed shell and Hyprland Lua modules are symlinked cleanly while personal overrides live untouched in `~/.config/evhos/`.
+- **Conflict-Free Updates** — Managed shell and Hyprland Lua modules are symlinked cleanly while personal overrides live untouched in `~/.config/evhos/`.
 
 ---
 
@@ -100,7 +100,7 @@ EvhOS installs **only** the applications essential for the shell and core deskto
 
 ### One-Liner Install (Recommended)
 
-Just like Serpantinum, run the self-bootstrapping installer from your terminal (as your normal user, not root):
+Run the self-bootstrapping installer from your terminal (as your normal user, not root):
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ItzEvhyx/Evhos-dots/main/install/install.sh)"
@@ -138,7 +138,7 @@ For installer flags (`--no-nimble`, `--no-ski`, `--sddm`, `--plymouth`, `--grub`
 > [!CAUTION]
 > **Do not edit symlinked files inside `~/.config/hypr/hyprland/` or `~/.local/share/evhos/` directly**, as they are managed by the repository and will conflict with `evhos-dots update`.
 
-Following the Caelestia override model, all personal customizations live in **user-owned files** that are seeded once and **never overwritten** by updates:
+All personal customizations live in **user-owned files** that are seeded once and **never overwritten** by updates:
 
 | File | Purpose |
 |---|---|
@@ -184,10 +184,9 @@ Full shortcut reference: [docs/KEYBINDS.md](docs/KEYBINDS.md).
 
 ---
 
-## Credits & Inspirations
+## Built With
 
-- Desktop architecture and installer inspiration from [**Caelestia**](https://github.com/caelestia-dots/caelestia), [**Serpantinum**](https://github.com/ilyamiro/serpantinum), and [**illogical-impulse (end-4)**](https://github.com/end-4/dots-hyprland).
-- [**Ski**](https://github.com/ilyamiro/Ski) file manager, [**HyprMod**](https://github.com/bluemancz/hyprmod), [**Quickshell**](https://quickshell.outfoxxed.me/), and [**Nimble**](https://github.com/ItzEvhyx/Nimble-browser).
+- [**Hyprland**](https://hypr.land/), [**Quickshell**](https://quickshell.outfoxxed.me/), [**Ski**](https://github.com/ilyamiro/Ski), [**HyprMod**](https://github.com/bluemancz/hyprmod), and [**Nimble**](https://github.com/ItzEvhyx/Nimble-browser).
 
 ---
 
